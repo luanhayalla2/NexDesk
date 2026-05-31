@@ -1,0 +1,65 @@
+/* variables.css – Global CSS Variables */
+
+:root {
+  /* Primary Palette */
+  --color-primary: #1E3A8A;   /* dark blue */
+  --color-primary-light: #3B82F6; /* light blue */
+  --color-success: #10B981;      /* green */
+  --color-warning: #F59E0B;      /* orange */
+  --color-error: #EF4444;        /* red */
+  --color-bg: #F8FAFC;           /* light gray background */
+  --color-surface: #FFFFFF;     /* cards, tables */
+  --color-text: #111827;        /* almost black */
+  --color-muted: #6B7280;        /* muted text */
+
+  /* Font */
+  --font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 1rem;
+  --line-height-base: 1.5;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+/* Dark mode variable overrides */
+[data-theme="dark"] {
+  --color-bg: #0F172A;   /* dark background */
+  --color-surface: #1E293B; /* dark surface */
+  --color-text: #F8FAFC;    /* light text */
+  --color-muted: #9CA3AF;   /* lighter muted */
+}
+
+/* Global resets */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

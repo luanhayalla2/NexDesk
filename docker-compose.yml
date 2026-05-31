@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8
+    container_name: helpdesk_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: helpdesk
+      MYSQL_USER: helpdesk_user
+      MYSQL_PASSWORD: your_password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+
+  api:
+    build: 
+      context: ./backend
+    container_name: helpdesk_api
+    restart: always
+    environment:
+      - PORT=3000
+      - DB_HOST=db
+      - DB_USER=helpdesk_user
+      - DB_PASSWORD=your_password
+      - DB_NAME=helpdesk
+      - JWT_SECRET=your_jwt_secret
+
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    container_name: helpdesk_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+
+volumes:
+  db_data:
+  uploads_data:

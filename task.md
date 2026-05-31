@@ -1,0 +1,10 @@
+- [ ] Create CSS modules (variables.css, layout.css, components.css, dashboard.css, responsive.css, darkmode.css)
+- [ ] Update HTML pages to import new CSS order and add shared header
+- [ ] Add Lucide Icons CDN script and initialize icons
+- [ ] Implement mobile sidebar toggle (menu.js) and include in pages
+- [ ] Add dark‑mode toggle function (if not present) and persist via localStorage
+- [ ] Replace sidebar icons with Lucide SVG icons
+- [ ] Ensure accessibility attributes (aria‑label, aria‑current)
+- [ ] Test responsiveness across breakpoints
+- [ ] Verify dark‑mode persistence and contrast
+- [ ] Run regression check for existing functionality
